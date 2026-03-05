@@ -1,0 +1,3 @@
+            {activePage === 'tier-management' && <TierManagement isDarkMode={isDarkMode} />}
+            {activePage === 'region-management' && <RegionManagement isDarkMode={isDarkMode} />}
+            {activePage === 'user-management' && <UserManagement isDarkMode={isDarkMode} userType=\"rockeye_admin\" />}
