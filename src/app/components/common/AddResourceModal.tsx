@@ -251,28 +251,17 @@ export function AddResourceModal({
                                 <option value="">Select category...</option>
                                 {defaultTab === 'sales-marketing' && (
                                     <>
-                                        <optgroup label="Sales Material">
-                                            <option value="catalog">Product Catalog</option>
-                                            <option value="presentation">Sales Presentation</option>
-                                            <option value="onesheet">One-Sheet</option>
-                                            <option value="pricing">Pricing Guide</option>
-                                            <option value="proposal">Proposal Template</option>
-                                        </optgroup>
-                                        <optgroup label="Marketing Material">
-                                            <option value="brochure">Brochure</option>
-                                            <option value="banner">Banner/Ad</option>
-                                            <option value="email">Email Template</option>
-                                            <option value="infographic">Infographic</option>
-                                            <option value="casestudy">Case Study</option>
-                                            <option value="social">Social Media Assets</option>
-                                        </optgroup>
+                                        <option value="presentation">Presentation</option>
+                                        <option value="catalogue">Catalogue</option>
+                                        <option value="brochure">Brochure</option>
+                                        <option value="proposal-template">Proposal Template</option>
+                                        <option value="demo-checklist">Demo Checklist</option>
                                     </>
                                 )}
                                 {defaultTab === 'license' && (
                                     <>
-                                        <option value="pricing">Pricing Details</option>
-                                        <option value="terms">Terms & Conditions</option>
-                                        <option value="eula">EULA</option>
+                                        <option value="pricing-checklist">Pricing Checklist</option>
+                                        <option value="licensing-guide">User Licensing guide</option>
                                     </>
                                 )}
                                 {defaultTab === 'knowledge' && (

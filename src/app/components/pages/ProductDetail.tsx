@@ -71,7 +71,8 @@ export function ProductDetail({ isDarkMode, productId, productName, productPageU
       uploadedBy: 'Sarah Chen',
       uploadedDate: '2024-01-10',
       status: 'approved' as const,
-      downloads: 47
+      downloads: 47,
+      category: 'catalogue'
     },
     {
       id: 'brochure',
@@ -82,7 +83,8 @@ export function ProductDetail({ isDarkMode, productId, productName, productPageU
       uploadedBy: 'Mike Johnson',
       uploadedDate: '2024-01-08',
       status: 'approved' as const,
-      downloads: 32
+      downloads: 32,
+      category: 'brochure'
     },
     {
       id: 'presentation',
@@ -93,7 +95,8 @@ export function ProductDetail({ isDarkMode, productId, productName, productPageU
       uploadedBy: 'Sarah Chen',
       uploadedDate: '2024-01-05',
       status: 'pending' as const,
-      downloads: 18
+      downloads: 18,
+      category: 'presentation'
     },
     {
       id: 'promo-video',
@@ -104,7 +107,8 @@ export function ProductDetail({ isDarkMode, productId, productName, productPageU
       uploadedBy: 'Alex Rivera',
       uploadedDate: '2023-12-20',
       status: 'approved' as const,
-      downloads: 156
+      downloads: 156,
+      category: 'presentation'
     },
   ]);
 
@@ -118,7 +122,8 @@ export function ProductDetail({ isDarkMode, productId, productName, productPageU
       uploadedBy: 'Finance Team',
       uploadedDate: '2024-01-12',
       status: 'approved' as const,
-      downloads: 89
+      downloads: 89,
+      category: 'pricing-checklist'
     },
     {
       id: 'license-terms',
@@ -129,7 +134,8 @@ export function ProductDetail({ isDarkMode, productId, productName, productPageU
       uploadedBy: 'Legal Team',
       uploadedDate: '2024-01-01',
       status: 'approved' as const,
-      downloads: 64
+      downloads: 64,
+      category: 'licensing-guide'
     },
     {
       id: 'subscription-info',
@@ -140,7 +146,8 @@ export function ProductDetail({ isDarkMode, productId, productName, productPageU
       uploadedBy: 'Product Team',
       uploadedDate: '2023-12-28',
       status: 'approved' as const,
-      downloads: 52
+      downloads: 52,
+      category: 'licensing-guide'
     },
   ]);
 
@@ -259,7 +266,8 @@ export function ProductDetail({ isDarkMode, productId, productName, productPageU
       uploadedBy: 'You',
       uploadedDate: new Date().toISOString().split('T')[0],
       status: 'approved' as const,
-      downloads: 0
+      downloads: 0,
+      category: data.category || 'other'
     };
 
     if (addResourceTab === 'sales-marketing') {
@@ -595,142 +603,118 @@ export function ProductDetail({ isDarkMode, productId, productName, productPageU
                     </div>
                   </div>
 
-                  {/* Sales Materials Section */}
-                  <div className="mb-6">
-                    <h3 className={`text-lg font-semibold mb-3 ${isDarkMode ? 'text-white' : 'text-slate-900'}`}>Sales Materials</h3>
-                    <div className="grid grid-cols-1 gap-4">
-                      {salesMaterials.map((item) => (
-                        <div
-                          key={item.id}
-                          className={`p-5 rounded-xl border transition-all ${isDarkMode
-                            ? 'bg-neutral-800 border-neutral-700'
-                            : 'bg-white border-slate-200'
-                            }`}
-                        >
-                          <div className="flex items-start justify-between">
-                            <div className="flex items-start gap-4 flex-1">
-                              <div className={`p-3 rounded-lg ${isDarkMode ? 'bg-neutral-700' : 'bg-slate-100'
-                                }`}>
-                                {item.type === 'YouTube' ? (
-                                  <Video className={`w-5 h-5 ${isDarkMode ? 'text-neutral-400' : 'text-slate-500'}`} strokeWidth={1.5} />
-                                ) : (
-                                  <FileText className={`w-5 h-5 ${isDarkMode ? 'text-neutral-400' : 'text-slate-500'}`} strokeWidth={1.5} />
-                                )}
-                              </div>
-                              <div className="flex-1">
-                                <div className="flex items-center gap-2 mb-1">
-                                  <p className={`font-semibold ${isDarkMode ? 'text-white' : 'text-slate-900'}`}>
-                                    {item.name}
-                                  </p>
-                                  {item.status === 'approved' ? (
-                                    <div className={`flex items-center gap-1.5 px-2 py-0.5 rounded-full text-xs font-medium border ${isDarkMode
-                                      ? 'border-neutral-700 text-neutral-400'
-                                      : 'border-slate-300 text-slate-600'
-                                      }`}>
-                                      <CheckCircle className="w-3 h-3 text-green-600" strokeWidth={2} />
-                                      Approved
-                                    </div>
-                                  ) : (
-                                    <div className={`flex items-center gap-1.5 px-2 py-0.5 rounded-full text-xs font-medium border ${isDarkMode
-                                      ? 'border-neutral-700 text-neutral-400'
-                                      : 'border-slate-300 text-slate-600'
-                                      }`}>
-                                      <AlertCircle className="w-3 h-3 text-orange-600" strokeWidth={2} />
-                                      Pending
-                                    </div>
-                                  )}
-                                </div>
-                                <p className={`text-sm mb-2 ${isDarkMode ? 'text-neutral-400' : 'text-slate-600'}`}>
-                                  {item.type === 'YouTube'
-                                    ? 'Engaging video content to showcase product value'
-                                    : 'Professional document ready for customer sharing'
-                                  }
-                                </p>
-                                <div className={`flex items-center gap-3 text-xs ${isDarkMode ? 'text-neutral-500' : 'text-slate-500'}`}>
-                                  <span>{item.type} • {item.size}</span>
-                                  <span>v{item.version}</span>
-                                  <span>•</span>
-                                  <span>{item.downloads} downloads</span>
-                                  <span>•</span>
-                                  <span>By {item.uploadedBy}</span>
-                                  <span>•</span>
-                                  <span>{new Date(item.uploadedDate).toLocaleDateString()}</span>
-                                </div>
-                              </div>
-                            </div>
-                            <div className="flex items-center gap-2 ml-4">
-                              <button
-                                onClick={() => {
-                                  setSelectedMaterialForVersion(item.id);
-                                  setShowVersionHistory(true);
-                                }}
-                                className={`p-2 rounded-lg transition-all ${isDarkMode
-                                  ? 'hover:bg-neutral-700 text-neutral-400 hover:text-white'
-                                  : 'hover:bg-slate-100 text-slate-600 hover:text-slate-900'
-                                  }`}
-                              >
-                                <History className="w-4 h-4" strokeWidth={1.5} />
-                              </button>
-                              <button
-                                className={`p-2 rounded-lg transition-all ${isDarkMode
-                                  ? 'hover:bg-neutral-700 text-neutral-400 hover:text-white'
-                                  : 'hover:bg-slate-100 text-slate-600 hover:text-slate-900'
-                                  }`}
-                              >
-                                {item.type === 'YouTube' ? (
-                                  <ExternalLink className="w-4 h-4" strokeWidth={1.5} />
-                                ) : (
-                                  <Download className="w-4 h-4" strokeWidth={1.5} />
-                                )}
-                              </button>
-                            </div>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
+                  {/* Categorized Sales & Marketing Materials */}
+                  {[
+                    { id: 'presentation', label: 'Presentation' },
+                    { id: 'catalogue', label: 'Catalogue' },
+                    { id: 'brochure', label: 'Brochure' },
+                    { id: 'proposal-template', label: 'Proposal Template' },
+                    { id: 'demo-checklist', label: 'Demo Checklist' },
+                    { id: 'other', label: 'Other Materials' }
+                  ].map((cat) => {
+                    const materials = [...salesMaterials, ...marketingMaterials].filter(m => m.category === cat.id || (!m.category && cat.id === 'other'));
+                    if (materials.length === 0) return null;
 
-                  {/* Marketing Materials Section */}
-                  <div>
-                    <h3 className={`text-lg font-semibold mb-3 ${isDarkMode ? 'text-white' : 'text-slate-900'}`}>Marketing Materials</h3>
-                    <div className="grid grid-cols-1 gap-4">
-                      {marketingMaterials.map((item) => (
-                        <div
-                          key={item.id}
-                          className={`p-5 rounded-xl border transition-all group cursor-pointer ${isDarkMode
-                            ? 'bg-neutral-800 border-neutral-700 hover:border-neutral-600 hover:shadow-xl'
-                            : 'bg-white border-slate-200 hover:border-slate-300 hover:shadow-md'
-                            }`}
-                        >
-                          <div className="flex items-start justify-between">
-                            <div className="flex items-start gap-4 flex-1">
-                              <div className={`p-3 rounded-lg ${isDarkMode ? 'bg-neutral-700' : 'bg-slate-100'
-                                }`}>
-                                <Image className={`w-5 h-5 ${isDarkMode ? 'text-neutral-400' : 'text-slate-500'}`} strokeWidth={1.5} />
-                              </div>
-                              <div className="flex-1">
-                                <p className={`font-semibold mb-1 ${isDarkMode ? 'text-white' : 'text-slate-900'}`}>
-                                  {item.name}
-                                </p>
-                                <p className={`mb-2 ${isDarkMode ? 'text-neutral-400' : 'text-slate-600'}`}>
-                                  Ready-to-use banner for your website and digital campaigns
-                                </p>
-                                <p className={isDarkMode ? 'text-neutral-500' : 'text-slate-500'}>
-                                  {item.type} • {item.size}
-                                </p>
+                    return (
+                      <div key={cat.id} className="mb-8 last:mb-0">
+                        <h3 className={`text-lg font-semibold mb-4 flex items-center gap-2 ${isDarkMode ? 'text-white' : 'text-slate-900'}`}>
+                          <div className={`w-1.5 h-6 rounded-full ${isDarkMode ? 'bg-blue-500' : 'bg-blue-600'}`} />
+                          {cat.label}
+                        </h3>
+                        <div className="grid grid-cols-1 gap-4">
+                          {materials.map((item) => (
+                            <div
+                              key={item.id}
+                              className={`p-5 rounded-xl border transition-all ${isDarkMode
+                                ? 'bg-neutral-800 border-neutral-700 hover:border-neutral-600'
+                                : 'bg-white border-slate-200 hover:border-slate-300'
+                                }`}
+                            >
+                              <div className="flex items-start justify-between">
+                                <div className="flex items-start gap-4 flex-1">
+                                  <div className={`p-3 rounded-lg ${isDarkMode ? 'bg-neutral-700' : 'bg-slate-100'}`}>
+                                    {item.type === 'YouTube' ? (
+                                      <Video className={`w-5 h-5 ${isDarkMode ? 'text-neutral-400' : 'text-slate-500'}`} strokeWidth={1.5} />
+                                    ) : item.type === 'PNG' || item.type === 'JPG' ? (
+                                      <Image className={`w-5 h-5 ${isDarkMode ? 'text-neutral-400' : 'text-slate-500'}`} strokeWidth={1.5} />
+                                    ) : (
+                                      <FileText className={`w-5 h-5 ${isDarkMode ? 'text-neutral-400' : 'text-slate-500'}`} strokeWidth={1.5} />
+                                    )}
+                                  </div>
+                                  <div className="flex-1">
+                                    <div className="flex items-center gap-2 mb-1">
+                                      <p className={`font-semibold ${isDarkMode ? 'text-white' : 'text-slate-900'}`}>
+                                        {item.name}
+                                      </p>
+                                      {item.status === 'approved' && (
+                                        <div className={`flex items-center gap-1.5 px-2 py-0.5 rounded-full text-xs font-medium border ${isDarkMode
+                                          ? 'border-neutral-700 text-neutral-400'
+                                          : 'border-slate-300 text-slate-600'
+                                          }`}>
+                                          <CheckCircle className="w-3 h-3 text-green-600" strokeWidth={2} />
+                                          Approved
+                                        </div>
+                                      )}
+                                    </div>
+                                    <p className={`text-sm mb-2 ${isDarkMode ? 'text-neutral-400' : 'text-slate-600'}`}>
+                                      {item.type === 'YouTube'
+                                        ? 'Engaging video content to showcase product value'
+                                        : 'Professional resource ready for customer sharing'
+                                      }
+                                    </p>
+                                    <div className={`flex items-center gap-3 text-xs ${isDarkMode ? 'text-neutral-500' : 'text-slate-500'}`}>
+                                      <span>{item.type} {item.size ? `• ${item.size}` : ''}</span>
+                                      {item.version && <span>v{item.version}</span>}
+                                      {item.downloads !== undefined && (
+                                        <>
+                                          <span>•</span>
+                                          <span>{item.downloads} downloads</span>
+                                        </>
+                                      )}
+                                      {item.uploadedBy && (
+                                        <>
+                                          <span>•</span>
+                                          <span>By {item.uploadedBy}</span>
+                                        </>
+                                      )}
+                                    </div>
+                                  </div>
+                                </div>
+                                <div className="flex items-center gap-2 ml-4">
+                                  {item.version && (
+                                    <button
+                                      onClick={() => {
+                                        setSelectedMaterialForVersion(item.id);
+                                        setShowVersionHistory(true);
+                                      }}
+                                      className={`p-2 rounded-lg transition-all ${isDarkMode
+                                        ? 'hover:bg-neutral-700 text-neutral-400 hover:text-white'
+                                        : 'hover:bg-slate-100 text-slate-600 hover:text-slate-900'
+                                        }`}
+                                    >
+                                      <History className="w-4 h-4" strokeWidth={1.5} />
+                                    </button>
+                                  )}
+                                  <button
+                                    className={`p-2 rounded-lg transition-all ${isDarkMode
+                                      ? 'hover:bg-neutral-700 text-neutral-400 hover:text-white'
+                                      : 'hover:bg-slate-100 text-slate-600 hover:text-slate-900'
+                                      }`}
+                                  >
+                                    {item.type === 'YouTube' ? (
+                                      <ExternalLink className="w-4 h-4" strokeWidth={1.5} />
+                                    ) : (
+                                      <Download className="w-4 h-4" strokeWidth={1.5} />
+                                    )}
+                                  </button>
+                                </div>
                               </div>
                             </div>
-                            <button className={`p-2.5 rounded-lg transition-all ${isDarkMode
-                              ? 'hover:bg-neutral-700 text-neutral-400 group-hover:text-white'
-                              : 'hover:bg-slate-100 text-slate-600 group-hover:text-slate-900'
-                              }`}>
-                              <Download className="w-5 h-5" strokeWidth={1.5} />
-                            </button>
-                          </div>
+                          ))}
                         </div>
-                      ))}
-                    </div>
-                  </div>
+                      </div>
+                    );
+                  })}
                 </div>
               )}
 
@@ -1065,43 +1049,64 @@ export function ProductDetail({ isDarkMode, productId, productName, productPageU
                       Add Resource
                     </button>
                   </div>
-                  <div className="grid grid-cols-1 gap-4">
-                    {licensingMaterials.map((item) => (
-                      <div
-                        key={item.id}
-                        className={`p-5 rounded-xl border transition-all group cursor-pointer ${isDarkMode
-                          ? 'bg-neutral-800 border-neutral-700 hover:border-neutral-600 hover:shadow-xl'
-                          : 'bg-white border-slate-200 hover:border-slate-300 hover:shadow-md'
-                          }`}
-                      >
-                        <div className="flex items-start justify-between">
-                          <div className="flex items-start gap-4 flex-1">
-                            <div className={`p-3 rounded-lg ${isDarkMode ? 'bg-neutral-700' : 'bg-slate-100'
-                              }`}>
-                              <FileText className={`w-5 h-5 ${isDarkMode ? 'text-neutral-400' : 'text-slate-500'}`} strokeWidth={1.5} />
+                  {/* Categorized Pricing & Licensing Materials */}
+                  {[
+                    { id: 'pricing-checklist', label: 'Pricing Checklist' },
+                    { id: 'licensing-guide', label: 'User Licensing guide' },
+                    { id: 'other', label: 'Other Materials' }
+                  ].map((cat) => {
+                    const materials = licensingMaterials.filter(m => m.category === cat.id || (!m.category && cat.id === 'other'));
+                    if (materials.length === 0) return null;
+
+                    return (
+                      <div key={cat.id} className="mb-8 last:mb-0">
+                        <h3 className={`text-lg font-semibold mb-4 flex items-center gap-2 ${isDarkMode ? 'text-white' : 'text-slate-900'}`}>
+                          <div className={`w-1.5 h-6 rounded-full ${isDarkMode ? 'bg-blue-500' : 'bg-blue-600'}`} />
+                          {cat.label}
+                        </h3>
+                        <div className="grid grid-cols-1 gap-4">
+                          {materials.map((item) => (
+                            <div
+                              key={item.id}
+                              className={`p-5 rounded-xl border transition-all group cursor-pointer ${isDarkMode
+                                ? 'bg-neutral-800 border-neutral-700 hover:border-neutral-600 hover:shadow-xl'
+                                : 'bg-white border-slate-200 hover:border-slate-300 hover:shadow-md'
+                                }`}
+                            >
+                              <div className="flex items-start justify-between">
+                                <div className="flex items-start gap-4 flex-1">
+                                  <div className={`p-3 rounded-lg ${isDarkMode ? 'bg-neutral-700' : 'bg-slate-100'}`}>
+                                    <FileText className={`w-5 h-5 ${isDarkMode ? 'text-neutral-400' : 'text-slate-500'}`} strokeWidth={1.5} />
+                                  </div>
+                                  <div className="flex-1">
+                                    <p className={`font-semibold mb-1 ${isDarkMode ? 'text-white' : 'text-slate-900'}`}>
+                                      {item.name}
+                                    </p>
+                                    <p className={`mb-2 text-sm ${isDarkMode ? 'text-neutral-400' : 'text-slate-600'}`}>
+                                      {cat.id === 'pricing-checklist'
+                                        ? 'Essential pricing criteria and validation steps'
+                                        : 'Detailed information about licensing models and compliance'
+                                      }
+                                    </p>
+                                    <div className={`flex items-center gap-3 text-xs ${isDarkMode ? 'text-neutral-500' : 'text-slate-500'}`}>
+                                      <span>{item.type} {item.size ? `• ${item.size}` : ''}</span>
+                                      {item.version && <span>v{item.version}</span>}
+                                    </div>
+                                  </div>
+                                </div>
+                                <button className={`p-2.5 rounded-lg transition-all ${isDarkMode
+                                  ? 'hover:bg-neutral-700 text-neutral-400 group-hover:text-white'
+                                  : 'hover:bg-slate-100 text-slate-600 group-hover:text-slate-900'
+                                  }`}>
+                                  <Download className="w-5 h-5" strokeWidth={1.5} />
+                                </button>
+                              </div>
                             </div>
-                            <div className="flex-1">
-                              <p className={`font-semibold mb-1 ${isDarkMode ? 'text-white' : 'text-slate-900'}`}>
-                                {item.name}
-                              </p>
-                              <p className={`mb-2 ${isDarkMode ? 'text-neutral-400' : 'text-slate-600'}`}>
-                                Detailed information about pricing models and license options
-                              </p>
-                              <p className={isDarkMode ? 'text-neutral-500' : 'text-slate-500'}>
-                                {item.type} • {item.size}
-                              </p>
-                            </div>
-                          </div>
-                          <button className={`p-2.5 rounded-lg transition-all ${isDarkMode
-                            ? 'hover:bg-neutral-700 text-neutral-400 group-hover:text-white'
-                            : 'hover:bg-slate-100 text-slate-600 group-hover:text-slate-900'
-                            }`}>
-                            <Download className="w-5 h-5" strokeWidth={1.5} />
-                          </button>
+                          ))}
                         </div>
                       </div>
-                    ))}
-                  </div>
+                    );
+                  })}
                 </div>
               )}
             </div>
