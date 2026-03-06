@@ -219,8 +219,21 @@ export function ProductDetail({ isDarkMode, productId, productName, productPageU
   const [knowledgeBase, setKnowledgeBase] = useState<any[]>([
     { id: 'help-center', name: 'Help Center', type: 'Link', url: 'https://help.example.com' },
     { id: 'faq', name: 'FAQ', type: 'Link', url: 'https://faq.example.com' },
-    { id: 'tutorial-1', name: 'Getting Started Tutorial', type: 'YouTube', url: 'https://youtube.com/...' },
-    { id: 'tutorial-2', name: 'Advanced Features', type: 'YouTube', url: 'https://youtube.com/...' },
+    {
+      id: 'video-tutorials',
+      name: 'Video Tutorials',
+      type: 'YouTube Playlist',
+      url: 'https://www.youtube.com/playlist?list=PLkDX7fhJAa_aTk0KTo6e8CsCnF7pawGxz',
+      videos: [
+        { id: 'oq0nM-j_6Mo', title: 'Configure Payroll Contribution Components | Setup Guide' },
+        { id: 'F__okfA2KzY', title: 'Automated Loan Management | ROCKEYE HRMS' },
+        { id: 'R_lHHy_AZlw', title: 'Real-Time Track Your Yard!' },
+        { id: 'gnFMjrbWSjo', title: 'Cut Operating Costs with ROCKEYE TMS' },
+        { id: '6JCqZXqKHe4', title: 'Optimizes Transport Dispatch Scheduling' },
+        { id: 'Ulxai9XhOJ8', title: 'Fleet Management, Redefined' },
+      ]
+    },
+    { id: 'tutorial-1', name: 'Quick Start Guide', type: 'YouTube', url: 'https://youtube.com/...' },
   ]);
 
   const [technicalResources, setTechnicalResources] = useState<any[]>([
@@ -812,47 +825,107 @@ export function ProductDetail({ isDarkMode, productId, productName, productPageU
                       Add Resource
                     </button>
                   </div>
-                  <div className="grid grid-cols-1 gap-4">
+                  <div className="grid grid-cols-1 gap-6">
                     {knowledgeBase.map((item) => (
-                      <div
-                        key={item.id}
-                        className={`p-5 rounded-xl border transition-all group cursor-pointer ${isDarkMode
-                          ? 'bg-neutral-800 border-neutral-700 hover:border-neutral-600 hover:shadow-xl'
-                          : 'bg-white border-slate-200 hover:border-slate-300 hover:shadow-md'
-                          }`}
-                      >
-                        <div className="flex items-start justify-between">
-                          <div className="flex items-start gap-4 flex-1">
-                            <div className={`p-3 rounded-lg ${isDarkMode ? 'bg-neutral-700' : 'bg-slate-100'
-                              }`}>
-                              {item.type === 'YouTube' ? (
-                                <Video className={`w-5 h-5 ${isDarkMode ? 'text-neutral-400' : 'text-slate-500'}`} strokeWidth={1.5} />
-                              ) : (
-                                <Globe className={`w-5 h-5 ${isDarkMode ? 'text-neutral-400' : 'text-slate-500'}`} strokeWidth={1.5} />
-                              )}
+                      <div key={item.id}>
+                        {item.type === 'YouTube Playlist' ? (
+                          <div className={`p-6 rounded-2xl border ${isDarkMode ? 'bg-neutral-800/50 border-neutral-700' : 'bg-slate-50 border-slate-200'}`}>
+                            <div className="flex items-center justify-between mb-6">
+                              <div className="flex items-center gap-3">
+                                <div className={`p-2.5 rounded-xl ${isDarkMode ? 'bg-red-500/10 text-red-400' : 'bg-red-50 text-red-600'}`}>
+                                  <Video className="w-6 h-6" strokeWidth={2} />
+                                </div>
+                                <div>
+                                  <h3 className={`text-lg font-bold ${isDarkMode ? 'text-white' : 'text-slate-900'}`}>{item.name}</h3>
+                                  <p className={`text-sm ${isDarkMode ? 'text-neutral-400' : 'text-slate-500'}`}>Master the platform with our curated playlist</p>
+                                </div>
+                              </div>
                             </div>
-                            <div className="flex-1">
-                              <p className={`font-semibold mb-1 ${isDarkMode ? 'text-white' : 'text-slate-900'}`}>
-                                {item.name}
-                              </p>
-                              <p className={`mb-2 ${isDarkMode ? 'text-neutral-400' : 'text-slate-600'}`}>
-                                {item.type === 'YouTube'
-                                  ? 'Step-by-step video tutorials to master product features'
-                                  : 'Comprehensive online documentation and support resources'
-                                }
-                              </p>
-                              <p className={isDarkMode ? 'text-neutral-500' : 'text-slate-500'}>
-                                {item.type}
-                              </p>
+
+                            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+                              {item.videos.map((video: any) => (
+                                <div
+                                  key={video.id}
+                                  className={`group relative flex flex-col rounded-2xl overflow-hidden shadow-lg transition-all border ${isDarkMode ? 'bg-neutral-900 border-neutral-700 hover:border-blue-500/50' : 'bg-white border-slate-200 hover:border-blue-600/30'
+                                    }`}
+                                >
+                                  {/* Iframe Container */}
+                                  <div className="aspect-video relative">
+                                    <iframe
+                                      className="absolute inset-0 w-full h-full"
+                                      src={`https://www.youtube.com/embed/${video.id}`}
+                                      title={video.title}
+                                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                      allowFullScreen
+                                    />
+                                  </div>
+
+                                  {/* Info Area */}
+                                  <div className={`p-4 ${isDarkMode ? 'bg-neutral-900' : 'bg-white'}`}>
+                                    <h4 className={`text-sm font-bold line-clamp-2 min-h-[40px] leading-snug ${isDarkMode ? 'text-white' : 'text-slate-800'}`}>
+                                      {video.title}
+                                    </h4>
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+
+                            <div className="flex justify-center">
+                              <a
+                                href={item.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className={`flex items-center gap-2 px-6 py-2.5 rounded-xl font-bold text-sm transition-all shadow-lg ${isDarkMode
+                                  ? 'bg-neutral-700 text-white hover:bg-neutral-600 border border-neutral-600'
+                                  : 'bg-white text-slate-800 hover:bg-slate-50 border border-slate-200'
+                                  }`}
+                              >
+                                Explore More
+                                <ExternalLink className="w-4 h-4" />
+                              </a>
                             </div>
                           </div>
-                          <button className={`p-2.5 rounded-lg transition-all ${isDarkMode
-                            ? 'hover:bg-neutral-700 text-neutral-400 group-hover:text-white'
-                            : 'hover:bg-slate-100 text-slate-600 group-hover:text-slate-900'
-                            }`}>
-                            <ExternalLink className="w-5 h-5" strokeWidth={1.5} />
-                          </button>
-                        </div>
+                        ) : (
+                          <div
+                            className={`p-5 rounded-xl border transition-all group cursor-pointer ${isDarkMode
+                              ? 'bg-neutral-800 border-neutral-700 hover:border-neutral-600 hover:shadow-xl'
+                              : 'bg-white border-slate-200 hover:border-slate-300 hover:shadow-md'
+                              }`}
+                          >
+                            <div className="flex items-start justify-between">
+                              <div className="flex items-start gap-4 flex-1">
+                                <div className={`p-3 rounded-lg ${isDarkMode ? 'bg-neutral-700' : 'bg-slate-100'
+                                  }`}>
+                                  {item.type === 'YouTube' ? (
+                                    <Video className={`w-5 h-5 ${isDarkMode ? 'text-neutral-400' : 'text-slate-500'}`} strokeWidth={1.5} />
+                                  ) : (
+                                    <Globe className={`w-5 h-5 ${isDarkMode ? 'text-neutral-400' : 'text-slate-500'}`} strokeWidth={1.5} />
+                                  )}
+                                </div>
+                                <div className="flex-1">
+                                  <p className={`font-semibold mb-1 ${isDarkMode ? 'text-white' : 'text-slate-900'}`}>
+                                    {item.name}
+                                  </p>
+                                  <p className={`mb-2 ${isDarkMode ? 'text-neutral-400' : 'text-slate-600'}`}>
+                                    {item.type === 'YouTube'
+                                      ? 'Step-by-step video tutorials to master product features'
+                                      : 'Comprehensive online documentation and support resources'
+                                    }
+                                  </p>
+                                  <p className={isDarkMode ? 'text-neutral-500' : 'text-slate-500'}>
+                                    {item.type}
+                                  </p>
+                                </div>
+                              </div>
+                              <button className={`p-2.5 rounded-lg transition-all ${isDarkMode
+                                ? 'hover:bg-neutral-700 text-neutral-400 group-hover:text-white'
+                                : 'hover:bg-slate-100 text-slate-600 group-hover:text-slate-900'
+                                }`}>
+                                <ExternalLink className="w-5 h-5" strokeWidth={1.5} />
+                              </button>
+                            </div>
+                          </div>
+                        )}
                       </div>
                     ))}
                   </div>
